@@ -28,9 +28,15 @@ Server owners often have a resource pack and a pile of config work around it. Ky
 | 6 | Version Converter | Moves a Java pack between Minecraft 1.13 and 26.2 (pack format, item overrides/definitions, armor folders) | Ready |
 | 7 | DeluxeMenus Editor | Visual chest-grid editor for DeluxeMenus menus | Ready |
 | 8 | ShopGUI Editor | Editor for EconomyShopGUI shops, prices and sections | Ready |
-| 9 | Rank Prefix Editor | Rank prefixes with image previews | Phase 5 |
+| 9 | Rank Prefix Editor | Badge maker (4 templates, colors, icons, text) with chat preview, plus LuckPerms/TAB/EssentialsX prefixes and the font file | Ready |
 
 Targets: Paper, Spigot, Purpur, Folia, with Velocity and BungeeCord setups, on a wide range of Minecraft versions (1.16 up to the newest).
+
+## Rank Prefix Editor
+
+Makes rank badges like the Adept badge: 80x16 pixel images with an icon and text. Four templates (box, swallowtail flag, pointed flag, waving flag). You can change the text, text color (solid or gradient) and shadow, the primary and secondary color, the border, base and outline colors (or let them follow automatically), pick one of 30 icons, recolor it, move it on flags, or draw it pixel by pixel. A live preview shows the badge and a chat line in the Minecraft font.
+
+Export gives you the badge PNGs, a resource-pack part (`assets/minecraft/font/default.json` plus the images, mapping each badge to a private-use character such as U+E000) and prefixes for LuckPerms (`/lp group <group> meta setprefix <weight> "<prefix>"`), TAB (`tabprefix` / `tagprefix` in groups.yml) and EssentialsX. Each prefix starts with `&f` so the badge shows in its own colors. Your ranks are saved on the phone, and you can import a badge maker project file.
 
 ## How the app works
 
@@ -75,6 +81,7 @@ tools/meg-converter       Tool 5
 tools/version-converter   Tool 6
 tools/deluxemenus-editor  Tool 7
 tools/shop-editor         Tool 8
+tools/rank-editor         Tool 9
 testdata/                 sample packs (python3 testdata/make_samples.py regenerates them)
 docs/                     icon and assets
 ```

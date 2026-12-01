@@ -1,0 +1,452 @@
+[
+ {
+  "file": "01_owner.png",
+  "shape": "BOX",
+  "text": "OWNER",
+  "palette": {
+   "primary": "#DB8B8B",
+   "secondary": "#C66465",
+   "light": "#EDC0AA",
+   "dark": "#824147",
+   "outline": "#341C1E"
+  },
+  "textTop": "#FFFFFF",
+  "textBottom": "#FFFFFF",
+  "shadow": "outline",
+  "icon": [
+   "w..ww..w",
+   "lw.ww.wl",
+   "lwwwwwwl",
+   "mlwwwwlm",
+   "mllllllm",
+   "dmmmmmmd",
+   "dddddddd"
+  ],
+  "iconColors": {
+   "d": "#08323C",
+   "m": "#28A0AF",
+   "l": "#5AD7E1",
+   "w": "#D2FCFF"
+  }
+ },
+ {
+  "file": "08_youtube.png",
+  "shape": "BOX",
+  "text": "YOUTUBE",
+  "palette": {
+   "primary": "#5651C9",
+   "secondary": "#3F3CA2",
+   "light": "#966BE0",
+   "dark": "#28294F",
+   "outline": "#07070D"
+  },
+  "textTop": "#FFFFFF",
+  "textBottom": "#78DCFF",
+  "shadow": "outline",
+  "icon": [
+   "........",
+   "mmmmmmmm",
+   "mlwllllm",
+   "mlwwlllm",
+   "mlwllllm",
+   "mmmmmmmm",
+   "........"
+  ],
+  "iconColors": {
+   "d": "#08323C",
+   "m": "#28A0AF",
+   "l": "#5AD7E1",
+   "w": "#D2FCFF"
+  }
+ },
+ {
+  "file": "15_elite.png",
+  "shape": "BOX",
+  "text": "ELITE",
+  "palette": {
+   "primary": "#51C95B",
+   "secondary": "#3CA243",
+   "light": "#6BE09B",
+   "dark": "#284F28",
+   "outline": "#070D07"
+  },
+  "textTop": "#FFDE5C",
+  "textBottom": "#FFDE5C",
+  "shadow": "outline",
+  "icon": [
+   "...ll...",
+   "..lwl...",
+   "..lwll.l",
+   ".lwwlll.",
+   ".lwwllm.",
+   ".llllmm.",
+   "..mmmm.."
+  ],
+  "iconColors": {
+   "d": "#6E738C",
+   "m": "#BEC3D7",
+   "l": "#EBEEF8",
+   "w": "#FFFFFF"
+  }
+ },
+ {
+  "file": "22_knight.png",
+  "shape": "BOX",
+  "text": "KNIGHT",
+  "palette": {
+   "primary": "#E58576",
+   "secondary": "#D35D4D",
+   "light": "#F6C297",
+   "dark": "#843734",
+   "outline": "#311615"
+  },
+  "textTop": "#FFFFFF",
+  "textBottom": "#FFFFFF",
+  "shadow": null,
+  "icon": [
+   "......lw",
+   ".....lwl",
+   "....lwl.",
+   "d..lwl..",
+   ".dlwl...",
+   "..dmd...",
+   ".dd.dm.."
+  ],
+  "iconColors": {
+   "d": "#08323C",
+   "m": "#28A0AF",
+   "l": "#5AD7E1",
+   "w": "#D2FCFF"
+  }
+ },
+ {
+  "file": "37_warrior.png",
+  "shape": "BOX",
+  "text": "WARRIOR",
+  "palette": {
+   "primary": "#B38BDB",
+   "secondary": "#9564C6",
+   "light": "#E2AAED",
+   "dark": "#5C4182",
+   "outline": "#261C34"
+  },
+  "textTop": "#FFFFFF",
+  "textBottom": "#FF96D2",
+  "shadow": "outline",
+  "icon": [
+   "......lw",
+   ".....lwl",
+   "....lwl.",
+   "d..lwl..",
+   ".dlwl...",
+   "..dmd...",
+   ".dd.dm.."
+  ],
+  "iconColors": {
+   "d": "#0A0A0E",
+   "m": "#3C3C50",
+   "l": "#6E6E8C",
+   "w": "#AAAAC8"
+  }
+ },
+ {
+  "file": "44_donor.png",
+  "shape": "BOX",
+  "text": "DONOR",
+  "palette": {
+   "primary": "#51C992",
+   "secondary": "#3CA273",
+   "light": "#6BE0D1",
+   "dark": "#284F3A",
+   "outline": "#070D0A"
+  },
+  "textTop": "#FFDE5C",
+  "textBottom": "#FFDE5C",
+  "shadow": "outline",
+  "icon": [
+   "..l..l..",
+   "..lllm..",
+   "mmmwwmmm",
+   "mllwwlll",
+   "mllwwlll",
+   "mllwwlll",
+   "dmmwwmmd"
+  ],
+  "iconColors": {
+   "d": "#280F46",
+   "m": "#8246BE",
+   "l": "#B478EB",
+   "w": "#F0D7FF"
+  }
+ },
+ {
+  "file": "swallow_01_owner.png",
+  "shape": "SWALLOW",
+  "text": "OWNER",
+  "palette": {
+   "primary": "#C9A151",
+   "secondary": "#A27F3C",
+   "light": "#E0DF6B",
+   "dark": "#4F3E28",
+   "outline": "#0D0B07"
+  },
+  "textTop": "#FFFFFF",
+  "textBottom": "#FFFFFF",
+  "shadow": "outline",
+  "icon": [
+   "w..ww..w",
+   "lw.ww.wl",
+   "lwwwwwwl",
+   "mlwwwwlm",
+   "mllllllm",
+   "dmmmmmmd",
+   "dddddddd"
+  ],
+  "iconColors": {
+   "d": "#4A2E0A",
+   "m": "#C88C1E",
+   "l": "#F5C83C",
+   "w": "#FFF6BE"
+  }
+ },
+ {
+  "file": "swallow_05_builder.png",
+  "shape": "SWALLOW",
+  "text": "BUILDER",
+  "palette": {
+   "primary": "#AEB0B8",
+   "secondary": "#8F919B",
+   "light": "#C9C7D0",
+   "dark": "#5E6065",
+   "outline": "#272729"
+  },
+  "textTop": "#FFFFFF",
+  "textBottom": "#FF96D2",
+  "shadow": "outline",
+  "icon": [
+   "wlllllll",
+   "lmmllmml",
+   "..mddm..",
+   "...dd...",
+   "...dd...",
+   "...dd...",
+   "...dd..."
+  ],
+  "iconColors": {
+   "d": "#0A0A0E",
+   "m": "#3C3C50",
+   "l": "#6E6E8C",
+   "w": "#AAAAC8"
+  }
+ },
+ {
+  "file": "swallow_09_elite.png",
+  "shape": "SWALLOW",
+  "text": "ELITE",
+  "palette": {
+   "primary": "#CFCF27",
+   "secondary": "#959425",
+   "light": "#B3EE38",
+   "dark": "#3B3817",
+   "outline": "#0E0D06"
+  },
+  "textTop": "#C8F6FF",
+  "textBottom": "#C8F6FF",
+  "shadow": "outline",
+  "icon": [
+   "...ll...",
+   "..lwl...",
+   "..lwll.l",
+   ".lwwlll.",
+   ".lwwllm.",
+   ".llllmm.",
+   "..mmmm.."
+  ],
+  "iconColors": {
+   "d": "#3C0A0E",
+   "m": "#B42832",
+   "l": "#EB5050",
+   "w": "#FFBEB4"
+  }
+ },
+ {
+  "file": "point_02_queen.png",
+  "shape": "POINT",
+  "text": "QUEEN",
+  "palette": {
+   "primary": "#AED7A8",
+   "secondary": "#8CC084",
+   "light": "#C7EACE",
+   "dark": "#608855",
+   "outline": "#2E402A"
+  },
+  "textTop": "#24203A",
+  "textBottom": "#24203A",
+  "shadow": "#C7EACE",
+  "icon": [
+   "..lwwl..",
+   ".lwwllm.",
+   "lwwllllm",
+   ".mllllm.",
+   "..mllm..",
+   "...mm...",
+   "....d..."
+  ],
+  "iconColors": {
+   "d": "#3C0A0E",
+   "m": "#B42832",
+   "l": "#EB5050",
+   "w": "#FFBEB4"
+  }
+ },
+ {
+  "file": "point_05_titan.png",
+  "shape": "POINT",
+  "text": "TITAN",
+  "palette": {
+   "primary": "#51C9AB",
+   "secondary": "#3CA288",
+   "light": "#6BD7E0",
+   "dark": "#284F42",
+   "outline": "#070D0B"
+  },
+  "textTop": "#FFDE5C",
+  "textBottom": "#FFDE5C",
+  "shadow": "outline",
+  "icon": [
+   "...ll...",
+   "..l..l..",
+   "...ll...",
+   ".llllll.",
+   "...ll...",
+   "l..ll..l",
+   ".llllll."
+  ],
+  "iconColors": {
+   "d": "#6E738C",
+   "m": "#BEC3D7",
+   "l": "#EBEEF8",
+   "w": "#FFFFFF"
+  }
+ },
+ {
+  "file": "wave_01_pirate.png",
+  "shape": "WAVE",
+  "text": "PIRATE",
+  "palette": {
+   "primary": "#B38BDB",
+   "secondary": "#9464C6",
+   "light": "#E1AAED",
+   "dark": "#5C4182",
+   "outline": "#261C34"
+  },
+  "textTop": "#FFDE5C",
+  "textBottom": "#FFDE5C",
+  "shadow": "outline",
+  "icon": [
+   "..llll..",
+   ".llllll.",
+   "lld..dlm",
+   "llllllmm",
+   ".lllllm.",
+   "..l.l.m.",
+   "..d.d.d."
+  ],
+  "iconColors": {
+   "d": "#0A0A0E",
+   "m": "#3C3C50",
+   "l": "#6E6E8C",
+   "w": "#AAAAC8"
+  }
+ },
+ {
+  "file": "wave_04_viking.png",
+  "shape": "WAVE",
+  "text": "VIKING",
+  "palette": {
+   "primary": "#E576BC",
+   "secondary": "#D34DA1",
+   "light": "#F697B3",
+   "dark": "#84346D",
+   "outline": "#311529"
+  },
+  "textTop": "#FFFFFF",
+  "textBottom": "#FFFFFF",
+  "shadow": "outline",
+  "icon": [
+   "...ll...",
+   "..l..l..",
+   "...ll...",
+   ".llllll.",
+   "...ll...",
+   "l..ll..l",
+   ".llllll."
+  ],
+  "iconColors": {
+   "d": "#0A0A0E",
+   "m": "#3C3C50",
+   "l": "#6E6E8C",
+   "w": "#AAAAC8"
+  }
+ },
+ {
+  "file": "wave_07_warrior.png",
+  "shape": "WAVE",
+  "text": "WARRIOR",
+  "palette": {
+   "primary": "#E59276",
+   "secondary": "#D36E4D",
+   "light": "#F6CE97",
+   "dark": "#844134",
+   "outline": "#311A15"
+  },
+  "textTop": "#FFFFFF",
+  "textBottom": "#FFFFFF",
+  "shadow": "outline",
+  "icon": [
+   "......lw",
+   ".....lwl",
+   "....lwl.",
+   "d..lwl..",
+   ".dlwl...",
+   "..dmd...",
+   ".dd.dm.."
+  ],
+  "iconColors": {
+   "d": "#0A0A0E",
+   "m": "#3C3C50",
+   "l": "#6E6E8C",
+   "w": "#AAAAC8"
+  }
+ },
+ {
+  "file": "wave_10_member.png",
+  "shape": "WAVE",
+  "text": "MEMBER",
+  "palette": {
+   "primary": "#7C8062",
+   "secondary": "#5A5C49",
+   "light": "#8B9C76",
+   "dark": "#22221D",
+   "outline": "#0B0B09"
+  },
+  "textTop": "#FFFFFF",
+  "textBottom": "#FFFFFF",
+  "shadow": "outline",
+  "icon": [
+   "..ll.ll.",
+   ".llllll.",
+   "..llll..",
+   ".llllll.",
+   "..ll.ll.",
+   "....d...",
+   "...d...."
+  ],
+  "iconColors": {
+   "d": "#08323C",
+   "m": "#28A0AF",
+   "l": "#5AD7E1",
+   "w": "#D2FCFF"
+  }
+ }
+]

@@ -34,6 +34,7 @@ import dev.kyle.mctools.meg.MegConverterScreen
 import dev.kyle.mctools.optimizer.PackOptimizerScreen
 import dev.kyle.mctools.pluginconfig.PluginConfigScreen
 import dev.kyle.mctools.protector.PackProtectorScreen
+import dev.kyle.mctools.ranks.RankEditorScreen
 import dev.kyle.mctools.shop.ShopEditorScreen
 import dev.kyle.mctools.version.VersionConverterScreen
 import dev.kyle.mctools.ui.KButton
@@ -84,6 +85,7 @@ fun KyleApp(prefs: Prefs) {
                     ToolId.VERSION -> VersionConverterScreen(prefs) { open = null }
                     ToolId.MENUS -> DeluxeMenusEditorScreen(prefs) { open = null }
                     ToolId.SHOP -> ShopEditorScreen(prefs) { open = null }
+                    ToolId.RANKS -> RankEditorScreen(prefs) { open = null }
                     else -> ComingSoon(tool) { open = null }
                 }
             }

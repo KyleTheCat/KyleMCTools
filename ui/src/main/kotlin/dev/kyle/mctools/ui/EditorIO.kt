@@ -30,13 +30,17 @@ object EditorIO {
     }
 
     /** Saves [files] (relative path -> text) to KyleMCTools_Output/<tool>/<project>_<time>/ and records the run in Activity. */
-    fun save(ctx: Context, tree: Uri?, tool: String, title: String, project: String, files: Map<String, String>, summary: String, sourceName: String): ExportResult {
+    fun save(ctx: Context, tree: Uri?, tool: String, title: String, project: String, files: Map<String, String>, summary: String, sourceName: String): ExportResult =
+        saveBytes(ctx, tree, tool, title, project, files.mapValues { it.value.toByteArray(Charsets.UTF_8) }, summary, sourceName)
+
+    /** Same as [save] for any kind of file (images, zips...). */
+    fun saveBytes(ctx: Context, tree: Uri?, tool: String, title: String, project: String, files: Map<String, ByteArray>, summary: String, sourceName: String): ExportResult {
         val staging = File(ctx.cacheDir, "staging/editor_${System.nanoTime()}").also { it.mkdirs() }
         try {
-            for ((path, text) in files) {
+            for ((path, bytes) in files) {
                 val f = File(staging, path)
                 f.parentFile?.mkdirs()
-                f.writeText(text)
+                f.writeBytes(bytes)
             }
             val result = OutputExporter.export(ctx, tree, tool, Ids.folderName(project), staging)
             val now = System.currentTimeMillis()

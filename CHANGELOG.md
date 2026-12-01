@@ -2,6 +2,12 @@
 
 Newest first. Each section starts with `## <version>`; the release workflow copies the matching section into the GitHub release notes, and the app shows it in About.
 
+## 0.5.0 - 2026-11-29
+- Rank Prefix Editor: make rank badges in the same pixel style as your Adept badge. Four templates (box, swallowtail flag, pointed flag, waving flag).
+- Edit the text, text color (solid or gradient), shadow, primary and secondary color, border/base/outline colors (or let them follow automatically), 30 icons, icon colors, icon position, or draw the icon pixel by pixel. Live preview as a badge and in a Minecraft-font chat line.
+- Quick styles: pick a hue and a style (normal, vivid, soft, dark, bright, pastel, steel, night). Import your badge maker project (.json).
+- Export: badge PNGs, the resource pack part (font file mapping each badge to a character), and prefixes for LuckPerms, TAB or EssentialsX.
+
 ## 0.4.1 - 2026-11-28
 - DeluxeMenus Editor: edit requirements for the menu (open) and for each item (view, left/right click, shift click, any click). Pick the type (has permission, has money, has item, string equals/contains, regex, string length, number comparisons, JavaScript, is object), negate it with a switch, fill in its settings, add deny commands, mark it optional, and set minimum requirements, stop at success and group-wide commands. Warns when a click requirement has no matching click commands.
 - DeluxeMenus Editor: Filler button. Fills every empty slot with one item (one `slots` list), pick a glass pane color or any material, remove it with one tap. Slots you use later leave the filler automatically.

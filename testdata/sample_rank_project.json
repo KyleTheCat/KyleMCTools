@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "namespace": "ranks",
+  "glyphHeight": 8,
+  "formats": [
+    "LUCKPERMS",
+    "TAB"
+  ],
+  "ranks": [
+    {
+      "id": "owner",
+      "group": "owner",
+      "weight": 100,
+      "mode": "IMAGE",
+      "extraText": "",
+      "extraColor": "#FFAA00",
+      "badge": {
+        "shape": "BOX",
+        "text": "OWNER",
+        "palette": {
+          "primary": "#DB8B8B",
+          "secondary": "#C66465",
+          "light": "#EDC0AA",
+          "dark": "#824147",
+          "outline": "#341C1E"
+        },
+        "autoBorder": false,
+        "textTop": "#FFFFFF",
+        "textBottom": "#FFFFFF",
+        "textGradient": false,
+        "shadow": true,
+        "icon": [
+          "w..ww..w",
+          "lw.ww.wl",
+          "lwwwwwwl",
+          "mlwwwwlm",
+          "mllllllm",
+          "dmmmmmmd",
+          "dddddddd"
+        ],
+        "iconName": "sample",
+        "iconColors": {
+          "d": "#08323C",
+          "m": "#28A0AF",
+          "l": "#5AD7E1",
+          "w": "#D2FCFF"
+        },
+        "iconOffsetX": 0
+      }
+    },
+    {
+      "id": "owner2",
+      "group": "owner2",
+      "weight": 80,
+      "mode": "IMAGE_TEXT",
+      "extraText": "Owner",
+      "extraColor": "#FFAA00",
+      "badge": {
+        "shape": "SWALLOW",
+        "text": "OWNER",
+        "palette": {
+          "primary": "#C9A151",
+          "secondary": "#A27F3C",
+          "light": "#E0DF6B",
+          "dark": "#4F3E28",
+          "outline": "#0D0B07"
+        },
+        "autoBorder": false,
+        "textTop": "#FFFFFF",
+        "textBottom": "#FFFFFF",
+        "textGradient": false,
+        "shadow": true,
+        "icon": [
+          "w..ww..w",
+          "lw.ww.wl",
+          "lwwwwwwl",
+          "mlwwwwlm",
+          "mllllllm",
+          "dmmmmmmd",
+          "dddddddd"
+        ],
+        "iconName": "sample",
+        "iconColors": {
+          "d": "#4A2E0A",
+          "m": "#C88C1E",
+          "l": "#F5C83C",
+          "w": "#FFF6BE"
+        },
+        "iconOffsetX": 0
+      }
+    },
+    {
+      "id": "queen",
+      "group": "queen",
+      "weight": 60,
+      "mode": "IMAGE",
+      "extraText": "",
+      "extraColor": "#FFAA00",
+      "badge": {
+        "shape": "POINT",
+        "text": "QUEEN",
+        "palette": {
+          "primary": "#AED7A8",
+          "secondary": "#8CC084",
+          "light": "#C7EACE",
+          "dark": "#608855",
+          "outline": "#2E402A"
+        },
+        "autoBorder": false,
+        "textTop": "#24203A",
+        "textBottom": "#24203A",
+        "textGradient": false,
+        "shadow": true,
+        "icon": [
+          "..lwwl..",
+          ".lwwllm.",
+          "lwwllllm",
+          ".mllllm.",
+          "..mllm..",
+          "...mm...",
+          "....d..."
+        ],
+        "iconName": "sample",
+        "iconColors": {
+          "d": "#3C0A0E",
+          "m": "#B42832",
+          "l": "#EB5050",
+          "w": "#FFBEB4"
+        },
+        "iconOffsetX": 0,
+        "shadowColor": "#C7EACE"
+      }
+    },
+    {
+      "id": "pirate",
+      "group": "pirate",
+      "weight": 40,
+      "mode": "IMAGE_TEXT",
+      "extraText": "Pirate",
+      "extraColor": "#FFAA00",
+      "badge": {
+        "shape": "WAVE",
+        "text": "PIRATE",
+        "palette": {
+          "primary": "#B38BDB",
+          "secondary": "#9464C6",
+          "light": "#E1AAED",
+          "dark": "#5C4182",
+          "outline": "#261C34"
+        },
+        "autoBorder": false,
+        "textTop": "#FFDE5C",
+        "textBottom": "#FFDE5C",
+        "textGradient": false,
+        "shadow": true,
+        "icon": [
+          "..llll..",
+          ".llllll.",
+          "lld..dlm",
+          "llllllmm",
+          ".lllllm.",
+          "..l.l.m.",
+          "..d.d.d."
+        ],
+        "iconName": "sample",
+        "iconColors": {
+          "d": "#0A0A0E",
+          "m": "#3C3C50",
+          "l": "#6E6E8C",
+          "w": "#AAAAC8"
+        },
+        "iconOffsetX": 0
+      }
+    }
+  ]
+}
