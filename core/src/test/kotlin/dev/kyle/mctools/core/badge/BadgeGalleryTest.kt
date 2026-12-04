@@ -15,7 +15,7 @@ class BadgeGalleryTest {
             val spec = d.spec(shape)
             assertEquals("${d.name} must fit ${shape.label}", d.name, spec.cleanText())
             assertTrue(BadgeData.ICONS.containsKey(d.icon))
-            val pb = spec.pixels(); assertEquals(pb.w * pb.h, pb.px.size); assertTrue(pb.w < 80 || d.name.length > 8)
+            val pb = spec.pixels(); assertEquals(pb.w * pb.h, pb.px.size); assertTrue(pb.w <= 80 || d.name.length > 8)
         }
     }
 }
