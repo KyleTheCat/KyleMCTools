@@ -2,6 +2,16 @@
 
 Newest first. Each section starts with `## <version>`; the release workflow copies the matching section into the GitHub release notes, and the app shows it in About.
 
+## 0.6.0 - 2026-12-04
+- Rank Prefix Editor: full pixel drawing editor (pen, eraser, fill, color picker, line, rectangle, oval, icon stamps, brush size, mirror, undo/redo, zoom, canvas size).
+- Badges grow and shrink with the text: Adept shapes (switch "Badge grows and shrinks with the text") and all new templates.
+- Export size per rank from 1x to 12x; the font file uses each badge's own height, so wider and taller badges work in chat.
+- 14 new template styles from Other_Rank_Template.zip (Wellsetups, Icons v2, Beautiful, Katana Night, Holo, RGB Arctic, Sci-Fi Alert, NX Magma, NX Cyber, NX Racing, NX Graffiti, NX Aqua, MOI, Custom), 10 designs each, with hue/saturation/lightness and text color controls.
+- "Save to my gallery" keeps your own badges on the phone; they show under "My badges".
+
+## 0.5.1 - 2026-12-03
+- Rank Prefix Editor: template gallery with 50 ready-made badge designs in the Adept style (different names, colors, icons and icon colors: OWNER, ADMIN, MOD, VIP, MVP+, ELITE, LEGEND, KNIGHT, PIRATE, GHOST and more). Every design comes in all four shapes (box, swallowtail flag, pointed flag, waving flag). Tap a badge to add it as a rank, then edit it like any other.
+
 ## 0.5.0 - 2026-11-29
 - Rank Prefix Editor: make rank badges in the same pixel style as your Adept badge. Four templates (box, swallowtail flag, pointed flag, waving flag).
 - Edit the text, text color (solid or gradient), shadow, primary and secondary color, border/base/outline colors (or let them follow automatically), 30 icons, icon colors, icon position, or draw the icon pixel by pixel. Live preview as a badge and in a Minecraft-font chat line.

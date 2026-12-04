@@ -36,6 +36,8 @@ Targets: Paper, Spigot, Purpur, Folia, with Velocity and BungeeCord setups, on a
 
 Makes rank badges like the Adept badge: 80x16 pixel images with an icon and text. Four templates (box, swallowtail flag, pointed flag, waving flag). You can change the text, text color (solid or gradient) and shadow, the primary and secondary color, the border, base and outline colors (or let them follow automatically), pick one of 30 icons, recolor it, move it on flags, or draw it pixel by pixel. A live preview shows the badge and a chat line in the Minecraft font.
 
+The template gallery has 50 ready-made designs in the Adept style, each in all four shapes; tap one to add it and edit it.
+
 Export gives you the badge PNGs, a resource-pack part (`assets/minecraft/font/default.json` plus the images, mapping each badge to a private-use character such as U+E000) and prefixes for LuckPerms (`/lp group <group> meta setprefix <weight> "<prefix>"`), TAB (`tabprefix` / `tagprefix` in groups.yml) and EssentialsX. Each prefix starts with `&f` so the badge shows in its own colors. Your ranks are saved on the phone, and you can import a badge maker project file.
 
 ## How the app works

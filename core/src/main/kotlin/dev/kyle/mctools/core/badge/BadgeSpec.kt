@@ -36,11 +36,17 @@ data class BadgeSpec(
     val iconColors: IconColors = IconColors.SILVER,
     /** Icon position on a flag (the box tile has no room to move it). */
     val iconOffsetX: Int = 0,
+    /** true: the badge is as wide as the text needs (short word = short badge). false: the classic 80x16. */
+    val autoWidth: Boolean = false,
 ) {
     /** The palette actually drawn (applies [autoBorder]). */
     fun resolved(): BadgePalette = if (autoBorder) BadgePalette.fromPrimarySecondary(palette.primary, palette.secondary) else palette
 
-    fun cleanText(): String = text.uppercase().filter { it in BadgeData.CHARS }.take(shape.maxLetters)
+    fun cleanText(): String = text.uppercase().filter { it in BadgeData.CHARS }.take(if (autoWidth) BadgeRenderer.MAX_AUTO_LETTERS else shape.maxLetters)
+
+    fun letterLimit(): Int = if (autoWidth) BadgeRenderer.MAX_AUTO_LETTERS else BadgeRenderer.maxLetters(shape)
+
+    fun pixels(): PixelBadge = if (autoWidth) BadgeRenderer.renderAuto(this) else PixelBadge(BadgeRenderer.W, BadgeRenderer.H, BadgeRenderer.render(this))
 
     companion object {
         fun adept() = BadgeSpec()

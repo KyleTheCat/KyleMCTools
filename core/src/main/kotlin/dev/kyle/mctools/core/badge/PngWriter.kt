@@ -39,4 +39,10 @@ object PngWriter {
     }
 
     fun encode(spec: BadgeSpec): ByteArray = encode(BadgeRenderer.W, BadgeRenderer.H, BadgeRenderer.render(spec))
+
+    /** The badge as a PNG, every pixel drawn [scale] x [scale] times (1 to 12). */
+    fun encode(b: PixelBadge, scale: Int = 1): ByteArray {
+        val s = b.scaled(scale.coerceIn(1, PixelBadge.MAX_SCALE))
+        return encode(s.w, s.h, s.px)
+    }
 }

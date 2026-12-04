@@ -26,22 +26,29 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import dev.kyle.mctools.core.badge.BadgeRenderer
+import dev.kyle.mctools.core.badge.PixelBadge
 import dev.kyle.mctools.core.badge.BadgeSpec
 import dev.kyle.mctools.core.badge.IconColors
 import dev.kyle.mctools.ui.MinecraftFamily
 
-fun badgeBitmap(spec: BadgeSpec): ImageBitmap =
-    Bitmap.createBitmap(BadgeRenderer.render(spec), BadgeRenderer.W, BadgeRenderer.H, Bitmap.Config.ARGB_8888).asImageBitmap()
+fun pixelBitmap(b: PixelBadge): ImageBitmap = Bitmap.createBitmap(b.px, b.w, b.h, Bitmap.Config.ARGB_8888).asImageBitmap()
 
-/** The badge drawn with sharp pixels. [width] is the on-screen width; height follows the 5:1 shape. */
+/** Pixels drawn sharp. [base] is the on-screen width of an 80 px badge; wider badges get wider (up to 1.8x, then they shrink to fit). */
+@Composable
+fun PixelBadgeImage(b: PixelBadge, base: Dp, modifier: Modifier = Modifier) {
+    val bmp = remember(b) { pixelBitmap(b) }
+    val w = minOf(base * (b.w / 80f), base * 1.8f)
+    Image(
+        bitmap = bmp, contentDescription = "Badge", filterQuality = FilterQuality.None,
+        modifier = modifier.size(w, w * (b.h.toFloat() / b.w)),
+    )
+}
+
+/** The classic badge from its settings. */
 @Composable
 fun BadgeImage(spec: BadgeSpec, width: Dp, modifier: Modifier = Modifier) {
-    val bmp = remember(spec) { badgeBitmap(spec) }
-    Image(
-        bitmap = bmp, contentDescription = "Badge ${spec.cleanText()}", filterQuality = FilterQuality.None,
-        modifier = modifier.size(width, width / 5),
-    )
+    val b = remember(spec) { spec.pixels() }
+    PixelBadgeImage(b, width, modifier)
 }
 
 /** One 8x7 icon on a flat background, for the icon picker and the pixel editor. */
@@ -58,7 +65,7 @@ fun IconImage(rows: List<String>, colors: IconColors, cell: Dp, bg: Color, modif
 
 /** A chat line the way Minecraft draws it: the 16 px badge at half size (8 GUI pixels tall), then text in the Minecraft font. */
 @Composable
-fun ChatPreview(spec: BadgeSpec, name: String, message: String, guiPixel: Dp = 3.dp, modifier: Modifier = Modifier) {
+fun ChatPreview(badge: PixelBadge, name: String, message: String, guiPixel: Dp = 3.dp, modifier: Modifier = Modifier) {
     val textPx = guiPixel * 8
     val sp = with(LocalDensity.current) { textPx.toSp() }
     val shadowPx = with(LocalDensity.current) { guiPixel.toPx() }
@@ -66,7 +73,7 @@ fun ChatPreview(spec: BadgeSpec, name: String, message: String, guiPixel: Dp = 3
         modifier.clip(RoundedCornerShape(6.dp)).background(Color(0xFF000000)).padding(horizontal = 8.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(guiPixel),
     ) {
-        BadgeImage(spec, guiPixel * 40)
+        PixelBadgeImage(badge, guiPixel * 40)
         Text(
             "$name$message", color = Color.White,
             style = TextStyle(fontFamily = MinecraftFamily, fontSize = sp, shadow = Shadow(Color(0xFF3F3F3F), Offset(shadowPx, shadowPx))),

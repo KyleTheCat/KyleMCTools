@@ -50,10 +50,15 @@ import dev.kyle.mctools.core.badge.IconColors
 import dev.kyle.mctools.core.badge.PrefixMode
 import dev.kyle.mctools.core.badge.Rank
 import dev.kyle.mctools.core.badge.RankExport
+import dev.kyle.mctools.core.badge.PixelBadge
+import dev.kyle.mctools.core.badge.TemplateRenderer
+import dev.kyle.mctools.core.badge.TemplateSpec
+import androidx.compose.ui.platform.LocalContext
+import kotlin.math.roundToInt
 import dev.kyle.mctools.ui.SmallButton
 
 @Composable
-fun RankEditPanel(rank: Rank, index: Int, onChange: (Rank) -> Unit, onBack: () -> Unit, onDelete: () -> Unit) {
+fun RankEditPanel(rank: Rank, index: Int, onChange: (Rank) -> Unit, onBack: () -> Unit, onDelete: () -> Unit, onDraw: () -> Unit) {
     val cs = MaterialTheme.colorScheme
     val spec = rank.spec
     fun setSpec(s: BadgeSpec) = onChange(rank.copy(spec = s))
@@ -66,16 +71,28 @@ fun RankEditPanel(rank: Rank, index: Int, onChange: (Rank) -> Unit, onBack: () -
             Text("Edit rank", style = MaterialTheme.typography.titleLarge)
         }
         // live preview stays on screen while you edit
+        val pixels = remember(rank) { rank.pixels() }
         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(cs.surface).padding(10.dp), contentAlignment = Alignment.Center) { BadgeImage(spec, 230.dp) }
-            ChatPreview(spec, "Kyle", ": hello!", 2.5.dp)
+            Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(cs.surface).padding(10.dp), contentAlignment = Alignment.Center) { PixelBadgeImage(pixels, 230.dp) }
+            ChatPreview(pixels, "Kyle", ": hello!", 2.5.dp)
             Text("Chat preview (approximate, Minecraft font)", fontSize = 12.sp, color = cs.onSurfaceVariant)
         }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            TemplateSection(spec, ::setSpec)
-            TextSection(spec, ::setSpec)
-            ColorsSection(spec, ::setSpec)
-            IconSection(spec, ::setSpec)
+            val tpl = rank.template
+            when {
+                rank.custom != null -> Section("Hand-drawn badge") {
+                    Text("This badge was drawn pixel by pixel, so the text and color settings no longer apply to it.", fontSize = 13.sp, color = cs.onSurfaceVariant)
+                    SmallButton("Go back to the original design", { onChange(rank.copy(custom = null)) })
+                }
+                tpl != null -> TemplateStyleSection(tpl) { onChange(rank.copy(template = it)) }
+                else -> {
+                    TemplateSection(spec, ::setSpec)
+                    TextSection(spec, ::setSpec)
+                    ColorsSection(spec, ::setSpec)
+                    IconSection(spec, ::setSpec)
+                }
+            }
+            DrawExportSection(rank, pixels, onChange, onDraw)
             RankSection(rank, index, onChange, onDelete)
             Box(Modifier.size(24.dp))
         }
@@ -93,11 +110,11 @@ private fun TemplateSection(spec: BadgeSpec, setSpec: (BadgeSpec) -> Unit) {
                 Column(
                     Modifier.clip(shape).border(if (on) 2.dp else 1.dp, if (on) cs.primary else cs.outline, shape)
                         .clickable(role = Role.Button) {
-                            setSpec(spec.copy(shape = sh, text = spec.text.uppercase().take(BadgeRenderer.maxLetters(sh)), iconOffsetX = 0))
+                            setSpec(spec.copy(shape = sh, text = spec.text.uppercase().take(if (spec.autoWidth) BadgeRenderer.MAX_AUTO_LETTERS else BadgeRenderer.maxLetters(sh)), iconOffsetX = 0))
                         }.padding(8.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp), horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    BadgeImage(spec.copy(shape = sh, text = spec.text.take(BadgeRenderer.maxLetters(sh))), 150.dp)
+                    BadgeImage(spec.copy(shape = sh, text = spec.text.take(if (spec.autoWidth) BadgeRenderer.MAX_AUTO_LETTERS else BadgeRenderer.maxLetters(sh))), 150.dp)
                     Text(sh.label, fontSize = 14.sp, color = if (on) cs.primary else cs.onSurface)
                 }
             }
@@ -109,9 +126,12 @@ private fun TemplateSection(spec: BadgeSpec, setSpec: (BadgeSpec) -> Unit) {
 private fun TextSection(spec: BadgeSpec, setSpec: (BadgeSpec) -> Unit) {
     val cs = MaterialTheme.colorScheme
     Section("Text") {
-        Field("Text (${spec.cleanText().length}/${BadgeRenderer.maxLetters(spec.shape)})", spec.text, { t ->
-            setSpec(spec.copy(text = t.uppercase().filter { it in BadgeData.CHARS }.take(BadgeRenderer.maxLetters(spec.shape))))
+        Field("Text (${spec.cleanText().length}/${spec.letterLimit()})", spec.text, { t ->
+            setSpec(spec.copy(text = t.uppercase().filter { it in BadgeData.CHARS }.take(spec.letterLimit())))
         })
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Switch(checked = spec.autoWidth, onCheckedChange = { setSpec(spec.copy(autoWidth = it)) }); Text("Badge grows and shrinks with the text")
+        }
         Text("Letters, numbers, space and + - . !", fontSize = 13.sp, color = cs.onSurfaceVariant)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(selected = !spec.textGradient, onClick = { setSpec(spec.copy(textGradient = false, textBottom = spec.textTop)) }, label = { Text("Solid color") })
@@ -244,5 +264,50 @@ private fun RankSection(rank: Rank, index: Int, onChange: (Rank) -> Unit, onDele
         Text(RankExport.prefix(rank, index), fontFamily = FontFamily.Monospace, fontSize = 13.sp)
         Text("The first character is the badge (a private-use character that only your pack knows).", fontSize = 13.sp, color = cs.onSurfaceVariant)
         SmallButton("Delete this rank", onDelete, color = cs.error)
+    }
+}
+
+@Composable
+private fun TemplateStyleSection(t: TemplateSpec, setT: (TemplateSpec) -> Unit) {
+    val cs = MaterialTheme.colorScheme
+    Section("Text and colors") {
+        Field("Text (${t.cleanText().length}/${TemplateRenderer.MAX_LETTERS})", t.text, { s ->
+            setT(t.copy(text = s.uppercase().filter { it in BadgeData.CHARS }.take(TemplateRenderer.MAX_LETTERS)))
+        })
+        Text("The badge gets longer or shorter to fit the word.", fontSize = 13.sp, color = cs.onSurfaceVariant)
+        Text("Hue", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+        Slider(value = t.hueShift.toFloat(), onValueChange = { setT(t.copy(hueShift = it.toDouble())) }, valueRange = -180f..180f)
+        Text("Saturation", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+        Slider(value = t.saturation.toFloat(), onValueChange = { setT(t.copy(saturation = it.toDouble())) }, valueRange = 0f..1.6f)
+        Text("Lightness", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+        Slider(value = t.lightness.toFloat(), onValueChange = { setT(t.copy(lightness = it.toDouble())) }, valueRange = -0.3f..0.3f)
+        SmallButton("Reset colors", { setT(t.copy(hueShift = 0.0, saturation = 1.0, lightness = 0.0)) })
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Switch(checked = t.textTop != null, onCheckedChange = { on -> setT(if (on) t.copy(textTop = 0xFFFFFF, textBottom = 0xFFFFFF) else t.copy(textTop = null, textBottom = null)) })
+            Text("Choose the text color myself")
+        }
+        t.textTop?.let { top ->
+            ColorField("Text top", top, { setT(t.copy(textTop = it)) })
+            ColorField("Text bottom", t.textBottom ?: top, { setT(t.copy(textBottom = it)) })
+        }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Switch(checked = t.shadow, onCheckedChange = { setT(t.copy(shadow = it)) }); Text("Text shadow")
+        }
+    }
+}
+
+@Composable
+private fun DrawExportSection(rank: Rank, pixels: PixelBadge, onChange: (Rank) -> Unit, onDraw: () -> Unit) {
+    val cs = MaterialTheme.colorScheme
+    val ctx = LocalContext.current
+    var saved by remember { mutableStateOf<String?>(null) }
+    Section("Draw, size and save") {
+        SmallButton("Draw / edit pixels by hand", onDraw)
+        Text("Full pixel editor: pen, eraser, fill, shapes, icon stamps, canvas size.", fontSize = 13.sp, color = cs.onSurfaceVariant)
+        Text("Export size: ${rank.exportScale}x  (${pixels.w * rank.exportScale} x ${pixels.h * rank.exportScale} px)", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+        Slider(value = rank.exportScale.toFloat(), onValueChange = { onChange(rank.copy(exportScale = it.roundToInt().coerceIn(1, 12))) }, valueRange = 1f..12f, steps = 10)
+        Text("1x is the original pixel size. A bigger size makes a sharper PNG; it is drawn the same size in chat.", fontSize = 13.sp, color = cs.onSurfaceVariant)
+        SmallButton("Save to my gallery", { MyGallery.add(ctx, rank); saved = "Saved. Find it under \"My badges\" in the template gallery." })
+        saved?.let { Text(it, fontSize = 13.sp, color = cs.primary) }
     }
 }

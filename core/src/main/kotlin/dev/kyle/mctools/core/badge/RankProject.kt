@@ -19,7 +19,19 @@ data class Rank(
     val mode: PrefixMode = PrefixMode.IMAGE,
     val extraText: String = "",
     val extraColor: Int = 0xFFFFFF,
-)
+    /** Set: the badge comes from a template picture instead of [spec]. */
+    val template: TemplateSpec? = null,
+    /** Set: the badge was drawn or edited by hand; these pixels are used as they are. */
+    val custom: PixelBadge? = null,
+    /** Pixel size of the exported PNG: 1 to 12 times the base size. */
+    val exportScale: Int = 1,
+) {
+    /** The badge as pixels, whichever way it was made. */
+    fun pixels(): PixelBadge = custom ?: template?.pixels() ?: spec.pixels()
+
+    /** Glyph height in chat for this badge (the 16 px classic badge is [glyphHeight]). */
+    fun displayHeight(glyphHeight: Int): Int = maxOf(4, ColorMath.rint(pixels().h * glyphHeight / 16.0))
+}
 
 data class RankProject(
     val namespace: String = "ranks",
@@ -52,7 +64,7 @@ object RankProjectJson {
         putJsonArray("icon") { s.icon.forEach { add(it) } }
         put("iconName", s.iconName)
         putJsonObject("iconColors") { put("d", hex(s.iconColors.d)); put("m", hex(s.iconColors.m)); put("l", hex(s.iconColors.l)); put("w", hex(s.iconColors.w)) }
-        put("iconOffsetX", s.iconOffsetX)
+        put("iconOffsetX", s.iconOffsetX); put("autoWidth", s.autoWidth)
     }
 
     fun specFromJson(o: JsonObject): BadgeSpec {
@@ -78,6 +90,51 @@ object RankProjectJson {
             icon = icon, iconName = o.str("iconName") ?: d.iconName,
             iconColors = if (ic == null) d.iconColors else IconColors(ic.color("d", d.iconColors.d), ic.color("m", d.iconColors.m), ic.color("l", d.iconColors.l), ic.color("w", d.iconColors.w)),
             iconOffsetX = o["iconOffsetX"].num()?.toInt() ?: 0,
+            autoWidth = o.bool("autoWidth", false),
+        )
+    }
+
+    fun templateToJson(s: TemplateSpec): JsonObject = buildJsonObject {
+        put("art", s.art); put("text", s.text); put("hueShift", s.hueShift); put("saturation", s.saturation); put("lightness", s.lightness)
+        s.textTop?.let { put("textTop", hex(it)) }; s.textBottom?.let { put("textBottom", hex(it)) }
+        put("shadow", s.shadow); s.shadowColor?.let { put("shadowColor", hex(it)) }
+    }
+
+    fun templateFromJson(o: JsonObject): TemplateSpec? {
+        val art = o.str("art") ?: return null
+        if (TemplateData.ARTS.none { it.id == art }) return null
+        return TemplateSpec(
+            art = art, text = o.str("text") ?: "RANK", hueShift = o["hueShift"].num() ?: 0.0, saturation = o["saturation"].num() ?: 1.0,
+            lightness = o["lightness"].num() ?: 0.0, textTop = o.str("textTop")?.let { ColorMath.parse(it) }, textBottom = o.str("textBottom")?.let { ColorMath.parse(it) },
+            shadow = o.bool("shadow", true), shadowColor = o.str("shadowColor")?.let { ColorMath.parse(it) },
+        )
+    }
+
+    fun customToJson(b: PixelBadge): JsonObject = buildJsonObject { put("w", b.w); put("h", b.h); put("rle", PixelBadge.encode(b)) }
+
+    fun customFromJson(o: JsonObject): PixelBadge? {
+        val w = o["w"].num()?.toInt() ?: return null
+        val h = o["h"].num()?.toInt() ?: return null
+        return PixelBadge.decode(w, h, o.str("rle") ?: return null)
+    }
+
+    fun rankToJson(r: Rank): JsonObject = buildJsonObject {
+        put("id", r.id); put("group", r.group); put("weight", r.weight); put("mode", r.mode.name)
+        put("extraText", r.extraText); put("extraColor", hex(r.extraColor)); put("badge", specToJson(r.spec))
+        r.template?.let { put("template", templateToJson(it)) }
+        r.custom?.let { put("custom", customToJson(it)) }
+        put("exportScale", r.exportScale)
+    }
+
+    fun rankFromJson(r: JsonObject, id: String): Rank {
+        val group = r.str("group") ?: "group"
+        return Rank(
+            id, group, r["weight"].num()?.toInt() ?: 0, r.obj("badge")?.let { specFromJson(it) } ?: BadgeSpec(),
+            runCatching { PrefixMode.valueOf(r.str("mode") ?: "IMAGE") }.getOrDefault(PrefixMode.IMAGE),
+            r.str("extraText") ?: "", r.color("extraColor", 0xFFFFFF),
+            template = r.obj("template")?.let { templateFromJson(it) },
+            custom = r.obj("custom")?.let { customFromJson(it) },
+            exportScale = (r["exportScale"].num()?.toInt() ?: 1).coerceIn(1, PixelBadge.MAX_SCALE),
         )
     }
 
@@ -86,12 +143,7 @@ object RankProjectJson {
             put("version", 1); put("namespace", p.namespace); put("glyphHeight", p.glyphHeight)
             putJsonArray("formats") { p.formats.forEach { add(it.name) } }
             putJsonArray("ranks") {
-                for (r in p.ranks) add(
-                    buildJsonObject {
-                        put("id", r.id); put("group", r.group); put("weight", r.weight); put("mode", r.mode.name)
-                        put("extraText", r.extraText); put("extraColor", hex(r.extraColor)); put("badge", specToJson(r.spec))
-                    },
-                )
+                for (r in p.ranks) add(rankToJson(r))
             }
         },
     )
@@ -105,11 +157,7 @@ object RankProjectJson {
             val r = el as? JsonObject ?: continue
             val group = r.str("group") ?: "group"
             val id = Ids.unique(Ids.slug(r.str("id") ?: group), used)
-            ranks += Rank(
-                id, group, r["weight"].num()?.toInt() ?: 0, r.obj("badge")?.let { specFromJson(it) } ?: BadgeSpec(),
-                runCatching { PrefixMode.valueOf(r.str("mode") ?: "IMAGE") }.getOrDefault(PrefixMode.IMAGE),
-                r.str("extraText") ?: "", r.color("extraColor", 0xFFFFFF),
-            )
+            ranks += rankFromJson(r, id)
         }
         val formats = o.arr("formats")?.mapNotNull { e -> runCatching { PrefixFormat.valueOf((e as JsonPrimitive).content) }.getOrNull() }?.toSet()
             ?.takeIf { it.isNotEmpty() } ?: setOf(PrefixFormat.LUCKPERMS)

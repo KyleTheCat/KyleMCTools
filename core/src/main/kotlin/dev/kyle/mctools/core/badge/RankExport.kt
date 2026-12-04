@@ -49,8 +49,9 @@ object RankExport {
                     buildJsonObject {
                         put("type", "bitmap")
                         put("file", "${p.namespace}:font/${r.id}.png")
-                        put("ascent", minOf(7, p.glyphHeight - 1))
-                        put("height", p.glyphHeight)
+                        val height = r.displayHeight(p.glyphHeight)
+                        put("ascent", minOf(height - 1, ColorMath.rint(height * 7 / 8.0)))
+                        put("height", height)
                         putJsonArray("chars") { add(glyph(i).toString()) }
                     },
                 )
@@ -58,7 +59,7 @@ object RankExport {
         },
     )
 
-    fun png(r: Rank): ByteArray = PngWriter.encode(r.spec)
+    fun png(r: Rank): ByteArray = PngWriter.encode(r.pixels(), r.exportScale)
 
     /** The part of a resource pack that adds the badges: assets/minecraft/font/default.json + the PNGs. */
     fun packPart(p: RankProject): ByteArray {
@@ -94,7 +95,8 @@ object RankExport {
         appendLine()
         appendLine("Characters used: " + p.ranks.withIndex().joinToString { (i, r) -> "${r.group} = U+%04X".format(0xE000 + i) })
         appendLine("Keep the order of ranks stable: each badge is tied to its character. Adding ranks at the end is safe.")
-        appendLine("Glyph height: ${p.glyphHeight} (the 80x16 badge is drawn ${80 * p.glyphHeight / 16} x ${p.glyphHeight} GUI pixels).")
+        appendLine("Glyph height: ${p.glyphHeight} for a 16 px tall badge; other heights scale with it. Wider badges (longer words) are drawn wider.")
+        appendLine("Image sizes: " + p.ranks.joinToString { r -> val b = r.pixels(); "${r.group} ${b.w * r.exportScale}x${b.h * r.exportScale} (${r.exportScale}x)" })
         appendLine("Bedrock players (Geyser) don't see Java font glyphs; give them a text prefix too.")
     }
 }

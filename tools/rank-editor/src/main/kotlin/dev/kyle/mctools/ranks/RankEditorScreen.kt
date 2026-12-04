@@ -96,24 +96,33 @@ object RankStore {
 fun RankEditorScreen(prefs: Prefs, onBack: () -> Unit) {
     val ctx = LocalContext.current
     var project by remember { mutableStateOf(RankStore.load(ctx)) }
-    var screen by remember { mutableIntStateOf(-1) }   // -1 ranks, -2 export, 0.. editing that rank
+    var screen by remember { mutableIntStateOf(-1) }   // -1 ranks, -2 export, -3 gallery, 0.. editing that rank
+    var drawing by remember { mutableStateOf(false) }
     fun commit(p: RankProject) { project = p; RankStore.save(ctx, p) }
-    BackHandler(enabled = screen != -1) { screen = -1 }
+    BackHandler(enabled = drawing) { drawing = false }
+    BackHandler(enabled = screen != -1 && !drawing) { screen = -1 }
 
     when {
+        drawing && screen >= 0 && screen < project.ranks.size -> DrawEditor(
+            initial = project.ranks[screen].pixels(),
+            onDone = { pb -> commit(project.copy(ranks = project.ranks.mapIndexed { i, x -> if (i == screen) x.copy(custom = pb) else x })); drawing = false },
+            onCancel = { drawing = false },
+        )
         screen >= 0 && screen < project.ranks.size -> RankEditPanel(
             rank = project.ranks[screen], index = screen,
             onChange = { r -> commit(project.copy(ranks = project.ranks.mapIndexed { i, x -> if (i == screen) r else x })) },
             onBack = { screen = -1 },
             onDelete = { commit(project.copy(ranks = project.ranks.filterIndexed { i, _ -> i != screen })); screen = -1 },
+            onDraw = { drawing = true },
         )
         screen == -2 -> ExportPanel(project, prefs) { screen = -1 }
-        else -> RankListPanel(project, ::commit, onOpen = { screen = it }, onExport = { screen = -2 }, onBack = onBack)
+        screen == -3 -> GalleryPanel(project, onAdd = { r -> commit(project.copy(ranks = project.ranks + r)) }) { screen = -1 }
+        else -> RankListPanel(project, ::commit, onOpen = { screen = it }, onExport = { screen = -2 }, onGallery = { screen = -3 }, onBack = onBack)
     }
 }
 
 @Composable
-private fun Header(title: String, onBack: () -> Unit) {
+internal fun Header(title: String, onBack: () -> Unit) {
     val cs = MaterialTheme.colorScheme
     Row(Modifier.padding(20.dp, 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Box(Modifier.size(48.dp).clip(RoundedCornerShape(14.dp)).background(cs.surface).clickable(role = Role.Button, onClick = onBack), contentAlignment = Alignment.Center) {
@@ -125,11 +134,11 @@ private fun Header(title: String, onBack: () -> Unit) {
 
 private fun newRank(p: RankProject, shape: BadgeShape): Rank {
     val id = p.uniqueId("rank")
-    return Rank(id, id, 10, BadgeSpec.forShape(shape).copy(text = "RANK"))
+    return Rank(id, id, 10, BadgeSpec.forShape(shape).copy(text = "RANK", autoWidth = true))
 }
 
 @Composable
-private fun RankListPanel(project: RankProject, commit: (RankProject) -> Unit, onOpen: (Int) -> Unit, onExport: () -> Unit, onBack: () -> Unit) {
+private fun RankListPanel(project: RankProject, commit: (RankProject) -> Unit, onOpen: (Int) -> Unit, onExport: () -> Unit, onGallery: () -> Unit, onBack: () -> Unit) {
     val ctx = LocalContext.current
     val cs = MaterialTheme.colorScheme
     var message by remember { mutableStateOf<String?>(null) }
@@ -182,7 +191,7 @@ private fun RankListPanel(project: RankProject, commit: (RankProject) -> Unit, o
             project.ranks.forEachIndexed { i, r ->
                 Column(Modifier.fillMaxWidth().cardStyle().padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(Modifier.fillMaxWidth().clickable(role = Role.Button) { onOpen(i) }, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        BadgeImage(r.spec, 150.dp)
+                        PixelBadgeImage(remember(r) { r.pixels() }, 150.dp)
                         Column(Modifier.weight(1f)) {
                             Text(r.group, fontWeight = FontWeight.Bold, maxLines = 1)
                             Text("weight ${r.weight} \u00B7 U+%04X".format(0xE000 + i), color = cs.onSurfaceVariant, fontSize = 13.sp)
@@ -204,6 +213,7 @@ private fun RankListPanel(project: RankProject, commit: (RankProject) -> Unit, o
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 BadgeShape.entries.forEach { s -> SmallButton("+ ${s.label}", { commit(project.copy(ranks = project.ranks + newRank(project, s))) }) }
             }
+            SmallButton("Template gallery (Adept + 14 styles, 10 each)", onGallery)
             SmallButton("Import a badge maker or rank project (.json)", { pick.launch(arrayOf("*/*")) })
             message?.let { Text(it, color = cs.primary, fontSize = 14.sp) }
             KButton("Export", onExport, Modifier.fillMaxWidth(), enabled = project.ranks.isNotEmpty())
