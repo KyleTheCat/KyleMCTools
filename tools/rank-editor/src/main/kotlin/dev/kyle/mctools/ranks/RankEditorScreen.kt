@@ -213,7 +213,7 @@ private fun RankListPanel(project: RankProject, commit: (RankProject) -> Unit, o
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 BadgeShape.entries.forEach { s -> SmallButton("+ ${s.label}", { commit(project.copy(ranks = project.ranks + newRank(project, s))) }) }
             }
-            SmallButton("Template gallery (Adept + 14 styles, 10 each)", onGallery)
+            SmallButton("Template gallery (Adept + 14 styles, 210 designs)", onGallery)
             SmallButton("Import a badge maker or rank project (.json)", { pick.launch(arrayOf("*/*")) })
             message?.let { Text(it, color = cs.primary, fontSize = 14.sp) }
             KButton("Export", onExport, Modifier.fillMaxWidth(), enabled = project.ranks.isNotEmpty())

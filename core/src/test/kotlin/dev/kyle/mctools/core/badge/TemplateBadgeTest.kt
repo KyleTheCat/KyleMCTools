@@ -6,15 +6,25 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class TemplateBadgeTest {
-    @Test fun fourteenFamiliesWithTenDesignsEach() {
+    @Test fun fourteenFamiliesWithAtLeastTenDesignsEach() {
         assertEquals(14, TemplateRenderer.families.size)
-        for ((id, _) in TemplateRenderer.families) assertEquals(id, 10, TemplateRenderer.designs(id).size)
+        for ((id, _) in TemplateRenderer.families) assertTrue(id, TemplateRenderer.designs(id).size >= 10)
+        assertTrue(TemplateData.DESIGNS.size >= 160)
+    }
+
+    @Test fun referenceWordGivesTheOriginalPicture() {
+        for (a in TemplateData.ARTS) {
+            val b = TemplateRenderer.render(TemplateSpec(a.id, a.word))
+            assertEquals(a.id, a.w, b.w)
+            assertEquals(a.id, a.h, b.h)
+            for (y in 0 until a.h) for (x in 0 until a.w) assertEquals(a.px(x, y), b.get(x, y))
+        }
     }
 
     @Test fun badgeGrowsWithTheText() {
         for (a in TemplateData.ARTS) {
-            val short = TemplateRenderer.render(TemplateSpec(a.id, "MOD"))
-            val long = TemplateRenderer.render(TemplateSpec(a.id, "PENGURUS"))
+            val short = TemplateRenderer.render(TemplateSpec(a.id, "AB"))
+            val long = TemplateRenderer.render(TemplateSpec(a.id, "ABCDEFGHIJ"))
             assertEquals(a.h, short.h)
             assertTrue(a.id, long.w > short.w)
         }

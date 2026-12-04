@@ -63,7 +63,7 @@ fun GalleryPanel(project: RankProject, onAdd: (Rank) -> Unit, onBack: () -> Unit
         Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(selected = family == "adept", onClick = { family = "adept" }, label = { Text("Adept (50)") })
-                TemplateRenderer.families.forEach { (id, label) -> FilterChip(selected = family == id, onClick = { family = id }, label = { Text("$label (10)") }) }
+                TemplateRenderer.families.forEach { (id, label) -> FilterChip(selected = family == id, onClick = { family = id }, label = { Text("$label (${TemplateRenderer.designs(id).size})") }) }
                 FilterChip(selected = family == "mine", onClick = { family = "mine" }, label = { Text("My badges") })
             }
             if (family == "adept") Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

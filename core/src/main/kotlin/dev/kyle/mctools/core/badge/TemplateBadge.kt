@@ -3,9 +3,10 @@ package dev.kyle.mctools.core.badge
 import java.util.Base64
 import java.util.zip.Inflater
 
-/** One template picture: the left and right ends plus two fill columns; the middle is stretched to fit the text. */
+/** One template picture, kept whole. Its two ends and two fill columns are what gets stretched when the text changes. */
 class ArtDef(
-    val id: String, val family: String, val h: Int, val capL: Int, val capR: Int, val pad: Int,
+    val id: String, val family: String, val word: String, val w: Int, val h: Int, val capL: Int, val capR: Int,
+    val fillColLeft: Int, val fillColRight: Int, val pad: Int,
     val tw: Int, val th: Int, val gap: Int, val ty: Int, val top: Int, val bottom: Int, val shadow: Int,
     val baseHue: Double, private val data: String,
 ) {
@@ -17,15 +18,16 @@ class ArtDef(
         inf.end(); out.toByteArray()
     }
 
-    private fun at(i: Int): Int {
-        val o = i * 4
+    /** The picture exactly as it was made (ARGB). */
+    fun px(x: Int, y: Int): Int {
+        val o = (y * w + x) * 4
         return ((bytes[o + 3].toInt() and 255) shl 24) or ((bytes[o].toInt() and 255) shl 16) or ((bytes[o + 1].toInt() and 255) shl 8) or (bytes[o + 2].toInt() and 255)
     }
 
-    fun left(x: Int, y: Int) = at(y * capL + x)
-    fun right(x: Int, y: Int) = at(h * capL + y * capR + x)
-    fun fillLeft(y: Int) = at(h * (capL + capR) + y)
-    fun fillRight(y: Int) = at(h * (capL + capR) + h + y)
+    fun left(x: Int, y: Int) = px(x, y)
+    fun right(x: Int, y: Int) = px(w - capR + x, y)
+    fun fillLeft(y: Int) = px(fillColLeft, y)
+    fun fillRight(y: Int) = px(fillColRight, y)
 }
 
 /** A badge made from a template. Colors are 0xRRGGBB, [hueShift] in degrees. */
@@ -54,6 +56,7 @@ object TemplateRenderer {
     private fun mod1(x: Double): Double { val m = x % 1.0; return if (m < 0) m + 1.0 else m }
 
     private fun recolor(rgb: Int, dh: Double, sat: Double, light: Double): Int {
+        if (dh == 0.0 && sat == 1.0 && light == 0.0) return rgb
         val x = ColorMath.toHls(rgb)
         val h = if (x.s >= 0.10) mod1(x.h + dh / 360.0) else x.h
         return ColorMath.fromHls(h, (x.l + light).coerceIn(0.0, 1.0), (x.s * sat).coerceIn(0.0, 1.0))
@@ -69,6 +72,16 @@ object TemplateRenderer {
     fun render(spec: TemplateSpec): PixelBadge {
         val a = art(spec.art)
         val text = spec.cleanText()
+        fun tint0(argb: Int): Int {
+            if ((argb ushr 24) == 0) return 0
+            return (argb and (0xFF shl 24)) or recolor(argb and 0xFFFFFF, spec.hueShift, spec.saturation, spec.lightness)
+        }
+        // the template's own word with its own look: the picture exactly as you sent it
+        if (text == a.word && spec.textTop == null && spec.textBottom == null && spec.shadow && spec.shadowColor == null) {
+            val out = IntArray(a.w * a.h)
+            for (y in 0 until a.h) for (x in 0 until a.w) out[y * a.w + x] = tint0(a.px(x, y))
+            return PixelBadge(a.w, a.h, out)
+        }
         val adv = a.tw + a.gap
         val textW = if (text.isEmpty()) 0 else text.length * adv - a.gap
         val inner = textW + 2 * a.pad

@@ -2,6 +2,10 @@
 
 Newest first. Each section starts with `## <version>`; the release workflow copies the matching section into the GitHub release notes, and the app shows it in About.
 
+## 0.6.1 - 2026-12-04
+- Templates are now exact copies of your reference images: choose a design and leave its word as it is, and you get the original picture pixel for pixel (recoloring still works). All 14 new references are included, plus every reference that was left out before (16 Wellsetups, not 10). Editing the word still stretches the badge to fit.
+- 20 more designs (160 in total across the 14 styles).
+
 ## 0.6.0 - 2026-12-04
 - Rank Prefix Editor: full pixel drawing editor (pen, eraser, fill, color picker, line, rectangle, oval, icon stamps, brush size, mirror, undo/redo, zoom, canvas size).
 - Badges grow and shrink with the text: Adept shapes (switch "Badge grows and shrinks with the text") and all new templates.
